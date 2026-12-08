@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>วางแผนเที่ยวญี่ปุ่น 2028 🌸 | Japan Trip Planner Deluxe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ตั้งค่าพื้นฐานและป้องกันการล้นแนวนอน */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Noto Sans Thai', 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(180deg, #ffeef6, #fff7fb);
+      color: #3f3f46;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+      min-height: 100vh;
+    }
+
+    body.dark {
+      background: #111115;
+      color: #f4f4f5;
+    }
+
+    /* แถบเลื่อน */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #ff8fb8;
+      border-radius: 999px;
+    }
+
+    /* แถบนำทางด้านบน */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 5%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      z-index: 999;
+      box-shadow: 0 4px 20px rgba(255, 79, 138, 0.08);
+    }
+
+    body.dark nav {
+      background: rgba(22, 22, 28, 0.92);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ff4f8a;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .date-badge {
+      background: #ffe0ec;
+      color: #c92a65;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    body.dark .date-badge {
+      background: #2b1b24;
+      color: #ff9fc5;
+    }
+
+    .theme-top-btn {
+      width: auto;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #ffe3ee;
+      color: #c92a65;
+      border: 1px solid rgba(255, 79, 138, 0.25);
+      box-shadow: none;
+    }
+
+    body.dark .theme-top-btn {
+      background: #27272f;
+      color: #ff9fc5;
+      border-color: rgba(255, 159, 197, 0.2);
+    }
+
+    /* แถบสลับ 6 แท็บแบบ Sticky */
+    .tab-bar-wrapper {
+      position: sticky;
+      top: 58px;
+      z-index: 900;
+      background: rgba(255, 238, 246, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 91, 154, 0.16);
+      padding: 10px 4%;
+    }
+
+    body.dark .tab-bar-wrapper {
+      background: rgba(17, 17, 21, 0.94);
+      border-bottom-color: rgba(255, 143, 184, 0.14);
+    }
+
+    .tab-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 3px;
+    }
+
+    .tab-btn {
+      width: auto;
+      flex: 0 0 auto;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #d6336c;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 91, 154, 0.25);
+      box-shadow: 0 3px 10px rgba(255, 91, 154, 0.06);
+      transition: all 0.2s ease;
+    }
+
+    body.dark .tab-btn {
+      background: #22222a;
+      color: #ff9fc5;
+      border-color: rgba(255, 143, 184, 0.2);
+    }
+
+    .tab-btn:hover {
+      background: #ffe3ef;
+      transform: translateY(-1px);
+    }
+
+    body.dark .tab-btn:hover {
+      background: #2d2d38;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ff6fa5, #ff4785);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(255, 79, 138, 0.28);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadePanel 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadePanel {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ส่วนหัวต้อนรับ */
+    .hero {
+      padding: 124px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 46px;
+      color: #ff4f8a;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      max-width: 740px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 22px;
+    }
+
+    /* คอนเทนเนอร์หลักและการ์ด */
+    .container {
+      width: 92%;
+      max-width: 1200px;
+      margin: 0 auto;
+      min-width: 0;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      padding: 26px;
+      border-radius: 22px;
+      margin: 20px 0;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      min-width: 0;
+      transition: transform 0.25s ease, background 0.3s ease;
+    }
+
+    body.dark .card {
+      background: #1c1c22;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .card > * {
+      min-width: 0;
+    }
+
+    h2 {
+      font-size: 22px;
+      color: #ff4f8a;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      max-width: 100%;
+      padding: 11px 14px;
+      margin: 4px 0 12px;
+      border: 1.5px solid rgba(255, 91, 154, 0.25);
+      border-radius: 12px;
+      background: #ffffff;
+      color: #27272a;
+      font-size: 14px;
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #ff4f8a;
+    }
+
+    body.dark input, body.dark select, body.dark textarea {
+      background: #272730;
+      color: #f4f4f5;
+      border-color: rgba(255, 143, 184, 0.25);
+    }
+
+    /* ปุ่มทั้งหมดกำหนดให้พอดีข้อความ ไม่ยืดเกินกล่อง */
+    button {
+      width: auto;
+      max-width: 100%;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #ff5b9a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.18s ease, background 0.18s ease;
+      box-shadow: 0 4px 12px rgba(255, 91, 154, 0.22);
+    }
+
+    button:hover {
+      background: #f04286;
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2);
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+
+    .btn-secondary {
+      background: #ff8fb8;
+      box-shadow: 0 4px 10px rgba(255, 143, 184, 0.22);
+    }
+
+    .btn-secondary:hover {
+      background: #f575a5;
+    }
+
+    .grid-auto {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .grid-auto > *, .flex-row > * {
+      min-width: 0;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .flex-row input {
+      flex: 1 1 200px;
+      margin: 0;
+    }
+
+    /* นับถอยหลัง */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .time-box {
+      background: #ffffff;
+      padding: 22px 12px;
+      border-radius: 18px;
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: #ff4f8a;
+      box-shadow: 0 5px 15px rgba(255, 91, 154, 0.1);
+      min-width: 0;
+    }
+
+    body.dark .time-box {
+      background: #262630;
+      color: #ff9fc5;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: #71717a;
+      margin-top: 6px;
+    }
+
+    body.dark .time-box span {
+      color: #a1a1aa;
+    }
+
+    /* ตารางพร้อมตัวเลื่อนแนวนอน */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      margin-top: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+    }
+
+    table th {
+      background: #ff9fc5;
+      color: #ffffff;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    body.dark table th {
+      background: #a83264;
+    }
+
+    table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      text-align: center;
+      vertical-align: middle;
+      font-size: 14px;
+    }
+
+    body.dark table td {
+      border-bottom-color: rgba(255, 255, 255, 0.09);
+    }
+
+    .split-input {
+      width: 105px;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 7px 9px;
+      text-align: right;
+      font-size: 13px;
+    }
+
+    /* การ์ดแพลนรายวัน (เพิ่ม/ลบ/แก้ไขได้ละเอียด) */
+    .day-plan-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(255, 91, 154, 0.2);
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 16px;
+      min-width: 0;
+    }
+
+    body.dark .day-plan-card {
+      background: #24242d;
+      border-color: rgba(255, 143, 184, 0.18);
+    }
+
+    .day-plan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(255, 91, 154, 0.25);
+    }
+
+    .day-badge {
+      background: #ffe0ec;
+      color: #c92a65;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    body.dark .day-badge {
+      background: #36202b;
+      color: #ff9fc5;
+    }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .slot-box {
+      background: rgba(255, 238, 246, 0.55);
+      padding: 12px 14px;
+      border-radius: 12px;
+      min-width: 0;
+    }
+
+    body.dark .slot-box {
+      background: #1c1c23;
+    }
+
+    .slot-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: #d6336c;
+      margin-bottom: 4px;
+    }
+
+    body.dark .slot-title {
+      color: #ff9fc5;
+    }
+
+    /* เช็กลิสต์และ Wishlist */
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      background: rgba(255, 217, 232, 0.45);
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+      min-width: 0;
+    }
+
+    body.dark .checklist label {
+      background: #262630;
+    }
+
+    .checklist input {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    #wishlist li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0;
+      padding: 12px 16px;
+      background: #ffd9e8;
+      color: #27272a;
+      border-radius: 12px;
+      list-style: none;
+      font-size: 15px;
+      min-width: 0;
+    }
+
+    body.dark #wishlist li {
+      background: #292933;
+      color: #f4f4f5;
+    }
+
+    .wish-text {
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    /* แกลเลอรี */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-card {
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      min-width: 0;
+    }
+
+    body.dark .gallery-card {
+      background: #25252e;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* กล่องแจ้งเตือน */
+    .toast-box {
+      position: fixed;
+      top: 118px;
+      right: 18px;
+      z-index: 1200;
+      background: #ff4f8a;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(255, 79, 138, 0.35);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ส่วนท้ายและปุ่มโหมดมืดลอย */
+    footer {
+      margin-top: 48px;
+      padding: 32px 20px;
+      text-align: center;
+      background: #ffbfd6;
+      color: #ffffff;
+      border-radius: 24px 24px 0 0;
+    }
+
+    body.dark footer {
+      background: #1b1b22;
+    }
+
+    #darkToggle {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 52px;
+      height: 52px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 20px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sakura {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 40;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-40px) rotate(0deg);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding-top: 118px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .countdown {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .time-box {
+        font-size: 26px;
+        padding: 18px 10px;
+      }
+
+      .date-badge {
+        display: none;
+      }
+
+      .card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- แถบนำทางด้านบน -->
+  <nav>
+    <div class="logo">🌸 Japan Trip 2028</div>
+    <div class="nav-meta">
+      <span class="date-badge">29 มี.ค. – 4 เม.ย. 2028</span>
+      <button type="button" id="topThemeBtn" class="theme-top-btn" onclick="toggleDark()">🌙 โหมดมืด</button>
+    </div>
+  </nav>
+
+  <!-- แถบ 6 แท็บหลัก -->
+  <div class="tab-bar-wrapper" role="tablist" aria-label="หมวดหมู่การวางแผนทริปญี่ปุ่น">
+    <div class="tab-bar">
+      <button type="button" class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">ภาพรวม &amp; นับถอยหลัง</button>
+      <button type="button" class="tab-btn" data-tab="budget" onclick="switchTab('budget')">งบประมาณ &amp; รายจ่าย</button>
+      <button type="button" class="tab-btn" data-tab="travel" onclick="switchTab('travel')">เที่ยวบิน &amp; ที่พัก</button>
+      <button type="button" class="tab-btn" data-tab="itinerary" onclick="switchTab('itinerary')">แผนรายวัน &amp; แผนที่</button>
+      <button type="button" class="tab-btn" data-tab="wishlist" onclick="switchTab('wishlist')">เช็กลิสต์ &amp; ของที่อยากได้</button>
+      <button type="button" class="tab-btn" data-tab="tools" onclick="switchTab('tools')">แกลเลอรี &amp; แปลงค่าเงิน</button>
+    </div>
+  </div>
+
+  <!-- ส่วนหัวหลัก -->
+  <header class="hero">
+    <h1>🇯🇵 วางแผนเที่ยวญี่ปุ่น ปลายมีนา–ต้นเมษา 2028 🌸</h1>
+    <p>
+      แพลนทริปโตเกียว 7 วัน (29 มีนาคม – 4 เมษายน 2028) ช่วงซากุระและฤดูใบไม้ผลิ
+      จัดการเงินออม รายจ่ายรายวัน เที่ยวบิน ที่พัก แพลนรายวัน เช็กลิสต์ และแปลงค่าเงินได้ครบในหน้าเดียว
+    </p>
+    <div class="hero-actions">
+      <button type="button" onclick="switchTab('itinerary')">ดู/แก้แพลนรายวัน 🗓️</button>
+      <button type="button" class="btn-secondary" onclick="switchTab('budget')">จัดการงบประมาณ 💴</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ======================================================
+         แท็บ 1: ภาพรวม & นับถอยหลัง
+         ====================================================== -->
+    <div id="tab-overview" class="tab-panel active">
+      <section class="card">
+        <h2>⏳ นับถอยหลังสู่ทริปญี่ปุ่น (29 มีนาคม 2028)</h2>
+        <p>ช่วงเวลาเดินทางเป้าหมาย: <b>29 มีนาคม 2028 – 4 เมษายน 2028</b> (7 วัน)</p>
+
+        <div class="countdown">
+          <div class="time-box">
+            <div id="days">0</div>
+            <span>วัน</span>
+          </div>
+          <div class="time-box">
+            <div id="hours">0</div>
+            <span>ชั่วโมง</span>
+          </div>
+          <div class="time-box">
+            <div id="minutes">0</div>
+            <span>นาที</span>
+          </div>
+          <div class="time-box">
+            <div id="seconds">0</div>
+            <span>วินาที</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>📌 ข้อมูลภาพรวมทริป</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ปลายทาง</th>
+                <th>ช่วงเวลาเดินทาง</th>
+                <th>ระยะเวลา</th>
+                <th>จำนวนคน</th>
+                <th>ฤดูกาล</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>โตเกียว (Tokyo) 🇯🇵</td>
+                <td>29 มี.ค. – 4 เม.ย. 2028</td>
+                <td>7 วัน</td>
+                <td>2 คน</td>
+                <td>ปลายมีนา–ต้นเมษา (ฤดูใบไม้ผลิ / ซากุระ) 🌸</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>📊 สถานะความคืบหน้า</h2>
+        <div class="grid-auto">
+          <div style="background:#ffd9e8;color:#27272a;padding:22px;border-radius:18px;text-align:center;">
+            <div style="font-size:32px;">💰</div>
+            <h2 id="savedMoney" style="margin:6px 0 2px;color:#c92a65;">0</h2>
+            <p style="font-weight:600;font-size:14px;">เงินออมรวม (THB)</p>
+          </div>
+
+          <div style="background:#ffe8b5;color:#27272a;padding:22px;border-radius:18px;text-align:center;">
+            <div style="font-size:32px;">❤️</div>
+            <h2 id="wishCount" style="margin:6px 0 2px;color:#9c6600;">0</h2>
+            <p style="font-weight:600;font-size:14px;">รายการที่อยากทำ</p>
+          </div>
+
+          <div style="background:#d7f8e8;color:#27272a;padding:22px;border-radius:18px;text-align:center;">
+            <div style="font-size:32px;">🎒</div>
+            <h2 id="checkedItems" style="margin:6px 0 2px;color:#157347;">0</h2>
+            <p style="font-weight:600;font-size:14px;">ของที่เช็กแล้ว</p>
+          </div>
+
+          <div style="background:#dbeeff;color:#27272a;padding:22px;border-radius:18px;text-align:center;">
+            <div style="font-size:32px;">🗓️</div>
+            <h2 id="totalItineraryDays" style="margin:6px 0 2px;color:#0b5ed7;">7</h2>
+            <p style="font-weight:600;font-size:14px;">จำนวนวันในแพลน</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================
+         แท็บ 2: งบประมาณ & รายจ่าย
+         ====================================================== -->
+    <div id="tab-budget" class="tab-panel">
+      <section class="card">
+        <h2>💴 เป้าหมายเงินออมทริป</h2>
+        <div class="grid-auto">
+          <div>
+            <label for="goalMoney">🎯 เป้าหมายเงินออมรวม (THB)</label>
+            <input type="number" id="goalMoney" value="200000" oninput="updateBudget()">
+          </div>
+          <div>
+            <label for="myMoney">💗 เงินออมของเรา (THB)</label>
+            <input type="number" id="myMoney" value="0" oninput="updateBudget()">
+          </div>
+          <div>
+            <label for="partnerMoney">💙 เงินออมของแฟน (THB)</label>
+            <input type="number" id="partnerMoney" value="0" oninput="updateBudget()">
+          </div>
+          <div>
+            <label for="addMoney">➕ เพิ่มเงินออมของเรา (THB)</label>
+            <div class="flex-row">
+              <input type="number" id="addMoney" placeholder="จำนวนเงินที่เพิ่ม">
+              <button type="button" onclick="addSaving()">เพิ่ม</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="width:100%;height:24px;background:#e4e4e7;border-radius:999px;overflow:hidden;margin:16px 0;">
+          <div id="progressBar" style="height:100%;width:0%;background:linear-gradient(90deg,#ff8fb8,#ff5b9a);transition:width 0.4s ease;"></div>
+        </div>
+
+        <div class="grid-auto">
+          <div class="card" style="margin:0;">
+            <h3>💰 รวมเงินออม</h3>
+            <h1 id="totalMoney" style="color:#ff4f8a;">0</h1>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>📉 ยังขาดอีก</h3>
+            <h1 id="remainMoney" style="color:#ff4f8a;">0</h1>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>📈 คิดเป็นเปอร์เซ็นต์</h3>
+            <h1 id="percentMoney" style="color:#ff4f8a;">0%</h1>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>👥 แบ่งงบประมาณรายหมวด (เรา / แฟน / รวม)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>หมวดค่าใช้จ่าย</th>
+                <th>💗 ของเรา (THB)</th>
+                <th>💙 ของแฟน (THB)</th>
+                <th>รวมหมวด (THB)</th>
+              </tr>
+            </thead>
+            <tbody id="budgetSplitBody"></tbody>
+            <tfoot>
+              <tr>
+                <th>รวมทั้งหมด (THB)</th>
+                <th id="splitMyTotal">0</th>
+                <th id="splitPartnerTotal">0</th>
+                <th id="splitGrandTotal">0</th>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <div style="margin-top:12px;">
+          <button type="button" class="btn-sm btn-secondary" onclick="resetBudgetSplit()">รีเซ็ตตัวเลขแบ่งงบ</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🧾 ตารางงบประมาณโดยประมาณทั้งทริป (2 คน)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>หมวดหมู่</th>
+                <th>งบประมาณโดยประมาณ (THB)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>✈️ ตั๋วเครื่องบิน (Flight)</td><td>28,000</td></tr>
+              <tr><td>🏨 ที่พัก / โรงแรม (Hotel)</td><td>22,000</td></tr>
+              <tr><td>🚆 การเดินทาง / รถไฟ (Transport)</td><td>8,000</td></tr>
+              <tr><td>🍜 ค่าอาหาร (Food)</td><td>16,000</td></tr>
+              <tr><td>🛍 ช้อปปิ้ง (Shopping)</td><td>18,000</td></tr>
+              <tr><td>🎫 ค่าเข้าสถานที่ &amp; กิจกรรม (Attractions)</td><td>8,000</td></tr>
+              <tr><th>รวมทั้งหมด</th><th>100,000+</th></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>💸 บันทึกรายจ่ายรายวัน (Daily Expense Tracker)</h2>
+        <div class="grid-auto">
+          <div>
+            <label for="expenseName">ชื่อรายการ</label>
+            <input id="expenseName" type="text" placeholder="เช่น มัดจำ Kimono Rental LYAN, ค่าซิม">
+          </div>
+          <div>
+            <label for="expensePrice">จำนวนเงิน (THB)</label>
+            <input id="expensePrice" type="number" placeholder="0">
+          </div>
+        </div>
+        <button type="button" onclick="addExpense()">บันทึกรายจ่าย</button>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>รายการ</th>
+                <th>จำนวนเงิน (THB)</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="expenseTable"></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:16px;color:#ff4f8a;">
+          รวมรายจ่ายทั้งหมด: <span id="expenseTotal">0</span> THB
+        </h3>
+      </section>
+    </div>
+
+    <!-- ======================================================
+         แท็บ 3: เที่ยวบิน & ที่พัก
+         ====================================================== -->
+    <div id="tab-travel" class="tab-panel">
+      <section class="card">
+        <h2>✈️ สายการบิน &amp; แผนเที่ยวบิน</h2>
+        <div class="grid-auto">
+          <div class="card" style="margin:0;">
+            <h3>🇹🇭 Thai Airways</h3>
+            <p>⭐⭐⭐⭐⭐ | บินตรง</p>
+            <p style="margin:8px 0;"><b>ประมาณ 18,000 - 24,000 บาท</b></p>
+            <button type="button" class="btn-sm" onclick="window.open('https://www.thaiairways.com','_blank','noopener')">เปิดเว็บสายการบิน</button>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>🇯🇵 Japan Airlines</h3>
+            <p>⭐⭐⭐⭐⭐ | บินตรง</p>
+            <p style="margin:8px 0;"><b>ประมาณ 17,000 - 23,000 บาท</b></p>
+            <button type="button" class="btn-sm" onclick="window.open('https://www.jal.co.jp','_blank','noopener')">เปิดเว็บสายการบิน</button>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>✈️ ANA</h3>
+            <p>⭐⭐⭐⭐⭐ | บินตรง</p>
+            <p style="margin:8px 0;"><b>ประมาณ 18,000 - 24,000 บาท</b></p>
+            <button type="button" class="btn-sm" onclick="window.open('https://www.ana.co.jp','_blank','noopener')">เปิดเว็บสายการบิน</button>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>💛 AirAsia X</h3>
+            <p>⭐⭐⭐⭐ | ราคาประหยัด</p>
+            <p style="margin:8px 0;"><b>ประมาณ 8,000 - 14,000 บาท</b></p>
+            <button type="button" class="btn-sm" onclick="window.open('https://www.airasia.com','_blank','noopener')">เปิดเว็บสายการบิน</button>
+          </div>
+        </div>
+
+        <h3 style="margin-top:24px;">📝 บันทึกเที่ยวบินที่เลือก</h3>
+        <div class="grid-auto">
+          <div>
+            <label for="flightAirline">สายการบิน</label>
+            <input type="text" id="flightAirline" placeholder="เช่น Japan Airlines">
+          </div>
+          <div>
+            <label for="flightNumber">รหัสเที่ยวบิน</label>
+            <input type="text" id="flightNumber" placeholder="เช่น JL034">
+          </div>
+          <div>
+            <label for="flightDate">วันที่บิน</label>
+            <input type="date" id="flightDate" value="2028-03-29">
+          </div>
+          <div>
+            <label for="flightTime">เวลา</label>
+            <input type="time" id="flightTime">
+          </div>
+        </div>
+        <button type="button" onclick="saveFlight()">บันทึกเที่ยวบิน</button>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>สายการบิน</th>
+                <th>เที่ยวบิน</th>
+                <th>วันที่</th>
+                <th>เวลา</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="flightTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>💡 ข้อควรรู้ในการจองตั๋วเครื่องบิน</h2>
+        <ul style="line-height:2;padding-left:20px;">
+          <li>ช่วงปลายมีนาคม–ต้นเมษายนเป็นฤดูซากุระและปิดเทอม ควรจับตาโปรโมชันล่วงหน้าหลายเดือน</li>
+          <li>ตรวจสอบน้ำหนักกระเป๋าและนโยบายการเปลี่ยนวันเดินทางก่อนจอง</li>
+          <li>เช็กอินออนไลน์ล่วงหน้า 24 ชั่วโมงก่อนเวลาออกเดินทาง</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>🏨 โรงแรมเปรียบเทียบ &amp; ที่พักที่บันทึกไว้</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>โรงแรม</th>
+                <th>ย่าน</th>
+                <th>ราคาต่อคืน</th>
+                <th>คะแนน</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>APA Hotel Asakusa</td><td>Asakusa</td><td>฿2,400</td><td>⭐⭐⭐⭐</td></tr>
+              <tr><td>Richmond Hotel</td><td>Ueno</td><td>฿3,000</td><td>⭐⭐⭐⭐⭐</td></tr>
+              <tr><td>Hotel Gracery</td><td>Shinjuku</td><td>฿4,200</td><td>⭐⭐⭐⭐⭐</td></tr>
+              <tr><td>Tobu Hotel</td><td>Asakusa</td><td>฿2,800</td><td>⭐⭐⭐⭐⭐</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:24px;">📝 บันทึกที่พักของฉัน</h3>
+        <div class="grid-auto">
+          <div>
+            <label for="hotelName">ชื่อโรงแรม</label>
+            <input type="text" id="hotelName" placeholder="เช่น Tobu Hotel Asakusa">
+          </div>
+          <div>
+            <label for="hotelArea">ย่าน</label>
+            <input type="text" id="hotelArea" placeholder="เช่น Asakusa">
+          </div>
+          <div>
+            <label for="hotelPrice">ราคาต่อคืน (THB)</label>
+            <input type="number" id="hotelPrice" placeholder="2800">
+          </div>
+        </div>
+        <button type="button" onclick="saveHotel()">บันทึกโรงแรม</button>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>โรงแรม</th>
+                <th>ย่าน</th>
+                <th>ราคาต่อคืน</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="hotelTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>📍 ย่านที่พักแนะนำ</h2>
+        <div class="grid-auto">
+          <div class="card" style="margin:0;">
+            <h3>🏮 Asakusa</h3>
+            <p>ใกล้วัดเซ็นโซจิ และร้านเช่ากิโมโน Kimono Rental LYAN เดินเที่ยวเช้า–ค่ำสะดวก</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>🦒 Ueno</h3>
+            <p>ใกล้สวนอุเอโนะจุดชมซากุระ ตลาดอะเมโยโกะ และรถไฟไปสนามบิน</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>🌃 Shinjuku</h3>
+            <p>ศูนย์กลางรถไฟ ร้านอาหาร และแหล่งช้อปปิ้งครบครัน</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>🛍 Shibuya</h3>
+            <p>แหล่งช้อปปิ้ง คาเฟ่ และจุดเชื่อมต่อการเดินทางยอดนิยม</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================
+         แท็บ 4: แพลนรายวัน & แผนที่ (เพิ่มวัน / ลบวัน / แก้ไขละเอียด)
+         ====================================================== -->
+    <div id="tab-itinerary" class="tab-panel">
+      <section class="card">
+        <div class="flex-row" style="justify-content:space-between;margin-bottom:10px;">
+          <h2 style="margin:0;">🗓️ แพลนรายวันแบบละเอียด (เพิ่มวัน / ลบวัน / แก้ไขได้)</h2>
+          <button type="button" class="btn-sm btn-secondary" onclick="resetItineraryData()">รีเซ็ตแพลน 7 วันเริ่มต้น</button>
+        </div>
+        <p style="margin-bottom:16px;">
+          แยกแพลนเป็นช่วง <b>เช้า / บ่าย / เย็น-ค่ำ</b> พร้อมระบุวันที่ จุดหมาย และงบประมาณรายวัน (เยน) สามารถเพิ่มวันใหม่ ลบวัน หรือกดปุ่มแก้ไขในแต่ละวันได้ทันที
+        </p>
+
+        <!-- ฟอร์มเพิ่มวันใหม่ -->
+        <div class="day-plan-card" style="margin-top:0;margin-bottom:20px;">
+          <h3>➕ เพิ่มวันใหม่ลงในแพลน</h3>
+          <div class="grid-auto">
+            <div>
+              <label for="newDayLabel">ชื่อวัน / วันที่</label>
+              <input type="text" id="newDayLabel" placeholder="เช่น วันที่ 8 (5 เม.ย. 2028)">
+            </div>
+            <div>
+              <label for="newDayTitle">หัวข้อ / ย่านหลัก</label>
+              <input type="text" id="newDayTitle" placeholder="เช่น ชมซากุระริมแม่น้ำเมกุโระ & กินซ่า">
+            </div>
+            <div>
+              <label for="newDayBudget">งบประมาณวันนี้ (JPY)</label>
+              <input type="number" id="newDayBudget" placeholder="10000" value="10000">
+            </div>
+          </div>
+
+          <div class="slot-grid">
+            <div>
+              <label for="newDayMorning">☀️ แพลนช่วงเช้า</label>
+              <textarea id="newDayMorning" placeholder="รายละเอียดช่วงเช้า..."></textarea>
+            </div>
+            <div>
+              <label for="newDayAfternoon">🌤 แพลนช่วงบ่าย</label>
+              <textarea id="newDayAfternoon" placeholder="รายละเอียดช่วงบ่าย..."></textarea>
+            </div>
+            <div>
+              <label for="newDayEvening">🌙 แพลนช่วงเย็น–ค่ำ</label>
+              <textarea id="newDayEvening" placeholder="รายละเอียดช่วงเย็นและมื้อค่ำ..."></textarea>
+            </div>
+          </div>
+
+          <button type="button" onclick="addItineraryDay()">➕ เพิ่มวันนี้เข้าแพลน</button>
+        </div>
+
+        <!-- สรุปงบประมาณรวมจากแพลนรายวัน -->
+        <div class="flex-row" style="justify-content:space-between;background:rgba(255,217,232,0.45);padding:12px 16px;border-radius:14px;margin-bottom:12px;">
+          <span><b>จำนวนวันทั้งหมด:</b> <span id="itineraryCountLabel">0</span> วัน</span>
+          <span><b>รวมงบประมาณรายวัน:</b> <span id="itineraryTotalJpy" style="color:#c92a65;font-weight:700;">¥0</span></span>
+        </div>
+
+        <!-- รายการการ์ดแพลนรายวัน -->
+        <div id="itineraryList"></div>
+      </section>
+
+      <section class="card">
+        <h2>🗺️ แผนที่โตเกียว (Tokyo Map)</h2>
+        <iframe
+          src="https://www.google.com/maps?q=Tokyo&output=embed"
+          width="100%"
+          height="440"
+          style="border:none;border-radius:18px;max-width:100%;"
+          loading="lazy">
+        </iframe>
+      </section>
+
+      <section class="card">
+        <h2>❤️ สถานที่หลักในแพลน</h2>
+        <div class="grid-auto">
+          <div class="card" style="margin:0;">
+            <h3>🏮 Senso-ji Temple &amp; Nakamise</h3>
+            <p>ย่านอาซากุสะ เดินเล่น ถ่ายรูป และทานของว่าง</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>👘 Kimono Rental LYAN</h3>
+            <p>เช่าชุดกิโมโนที่อาซากุสะ ถ่ายรูปคู่เดินเล่นตามตรอกและวัด</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>🌸 Ueno Park &amp; Meguro</h3>
+            <p>จุดเดินเล่นชมซากุระและบรรยากาศฤดูใบไม้ผลิช่วงปลายมีนา–ต้นเมษา</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>🎡 Tokyo DisneySea</h3>
+            <p>เต็มวันในสวนสนุกโตเกียวดิสนีย์ซี</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>⛩ Meiji Shrine &amp; Harajuku</h3>
+            <p>ศาลเจ้าเมจิ ถนนทาเคชิตะ และย่านแฟชั่น</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>🛍 Shibuya &amp; Shinjuku</h3>
+            <p>แหล่งช้อปปิ้ง ร้านอาหาร และจุดต่อรถหลักในโตเกียว</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================
+         แท็บ 5: เช็กลิสต์ & ของที่อยากได้
+         ====================================================== -->
+    <div id="tab-wishlist" class="tab-panel">
+      <section class="card">
+        <h2>❤️ รายการที่อยากไปทำในทริปนี้</h2>
+        <div class="flex-row">
+          <input type="text" id="wishInput" placeholder="เพิ่มสิ่งที่อยากทำ เช่น ใส่กิโมโนที่ Kimono Rental LYAN">
+          <button type="button" onclick="addWish()">เพิ่ม</button>
+        </div>
+        <ul id="wishlist" style="margin-top:16px;"></ul>
+      </section>
+
+      <section class="card">
+        <h2>🎒 เช็กลิสต์ของที่ต้องเตรียม</h2>
+        <div class="checklist">
+          <label><input type="checkbox">Passport</label>
+          <label><input type="checkbox">Wallet</label>
+          <label><input type="checkbox">Power Bank</label>
+          <label><input type="checkbox">Phone Charger</label>
+          <label><input type="checkbox">Camera</label>
+          <label><input type="checkbox">JR Pass / บัตรรถไฟ</label>
+          <label><input type="checkbox">SIM Card / eSIM</label>
+          <label><input type="checkbox">Medicines</label>
+          <label><input type="checkbox">Umbrella</label>
+          <label><input type="checkbox">Jacket / เสื้อคลุม</label>
+          <label><input type="checkbox">Comfortable Shoes</label>
+          <label><input type="checkbox">Cash (JPY)</label>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================
+         แท็บ 6: แกลเลอรี & แปลงค่าเงิน
+         ====================================================== -->
+    <div id="tab-tools" class="tab-panel">
+      <section class="card">
+        <h2>💱 แปลงค่าเงิน (THB ↔ JPY)</h2>
+        <p style="margin-bottom:14px;">เรตตั้งต้น: <b>4.3 เยน ต่อ 1 บาท</b> (ปรับแก้ตัวเลขเรตได้ทันที)</p>
+        <div class="grid-auto">
+          <div>
+            <label for="thbInput">บาท (THB) → เยน (JPY)</label>
+            <input id="thbInput" type="number" placeholder="กรอกเงินบาท" oninput="convertThbToJpy()">
+            <h3 id="thbToJpyResult" style="color:#ff4f8a;">≈ ¥0</h3>
+          </div>
+          <div>
+            <label for="jpyInput">เยน (JPY) → บาท (THB)</label>
+            <input id="jpyInput" type="number" placeholder="กรอกเงินเยน" oninput="convertJpyToThb()">
+            <h3 id="jpyToThbResult" style="color:#ff4f8a;">≈ 0.00 บาท</h3>
+          </div>
+          <div>
+            <label for="fxRateInput">เรตตัวคูณ (JPY / 1 THB)</label>
+            <input id="fxRateInput" type="number" step="0.01" value="4.3" oninput="recalcAllCurrency()">
+            <button type="button" class="btn-sm btn-secondary" onclick="resetFxRate()">รีเซ็ตเรต 4.3</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🚆 เส้นทางรถไฟหลัก</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>สายรถไฟ</th>
+                <th>ต้นทาง</th>
+                <th>ปลายทาง</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>JR Yamanote</td><td>Ueno</td><td>Shibuya</td></tr>
+              <tr><td>Ginza Line</td><td>Asakusa</td><td>Ginza</td></tr>
+              <tr><td>Asakusa Line</td><td>Asakusa</td><td>Haneda Airport</td></tr>
+              <tr><td>Keisei Skyliner</td><td>Narita Airport</td><td>Ueno</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🌤 ข้อมูลสภาพอากาศปลายมีนาคม – ต้นเมษายน (โตเกียว)</h2>
+        <div class="grid-auto">
+          <div class="card" style="margin:0;">
+            <h3>🌡 อุณหภูมิ</h3>
+            <p style="font-size:24px;font-weight:700;color:#ff4f8a;">ประมาณ 10°C – 18°C</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>👕 การแต่งกาย</h3>
+            <p style="font-size:24px;font-weight:700;color:#ff4f8a;">เสื้อแขนยาว + โค้ท/แจ็กเก็ต</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>🌸 ช่วงเวลา</h3>
+            <p style="font-size:24px;font-weight:700;color:#ff4f8a;">ฤดูใบไม้ผลิ / ซากุระ</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>☂️ เตรียมเผื่อ</h3>
+            <p style="font-size:24px;font-weight:700;color:#ff4f8a;">ร่มพับ &amp; ลิป/ครีมบำรุง</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>📸 แกลเลอรีรูปภาพ (Inspiration Gallery)</h2>
+        <div class="gallery-grid">
+          <div class="gallery-card">
+            <img src="https://picsum.photos/400/300?1" alt="ภาพบรรยากาศทริป 1">
+            <div class="gallery-caption">บรรยากาศย่านเดินเล่น 1</div>
+          </div>
+          <div class="gallery-card">
+            <img src="https://picsum.photos/400/300?2" alt="ภาพบรรยากาศทริป 2">
+            <div class="gallery-caption">บรรยากาศทิวทัศน์ 2</div>
+          </div>
+          <div class="gallery-card">
+            <img src="https://picsum.photos/400/300?3" alt="ภาพบรรยากาศทริป 3">
+            <div class="gallery-caption">บรรยากาศยามค่ำคืน 3</div>
+          </div>
+          <div class="gallery-card">
+            <img src="https://picsum.photos/400/300?4" alt="ภาพบรรยากาศทริป 4">
+            <div class="gallery-caption">โมเมนต์การเดินทาง 4</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <h2>🇯🇵 Japan Trip Planner Deluxe 🌸</h2>
+      <p style="margin-top:6px;">29 มีนาคม – 4 เมษายน 2028 | โตเกียว 7 วัน</p>
+    </footer>
+  </main>
+
+  <button type="button" id="darkToggle" onclick="toggleDark()" aria-label="สลับโหมดมืดหรือสว่าง">🌙</button>
+
+  <script>
+    /* กล่องแจ้งเตือนแบบนุ่มนวล */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => box.classList.remove("show"), 2200);
+    }
+
+    /* ระบบสลับ 6 แท็บ */
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === "tab-" + tabName);
+      });
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      localStorage.setItem("activeTripTab2028", tabName);
+    }
+
+    /* นับถอยหลังสู่ 29 มีนาคม 2028 */
+    const targetDate = new Date("March 29, 2028 00:00:00").getTime();
+
+    function updateCountdown() {
+      const diff = Math.max(targetDate - Date.now(), 0);
+      document.getElementById("days").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").textContent = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      document.getElementById("minutes").textContent = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      document.getElementById("seconds").textContent = Math.floor((diff % (1000 * 60)) / 1000);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* โหมดมืด / สว่าง */
+    function syncThemeText() {
+      const dark = document.body.classList.contains("dark");
+      document.getElementById("topThemeBtn").textContent = dark ? "☀️ โหมดสว่าง" : "🌙 โหมดมืด";
+      document.getElementById("darkToggle").textContent = dark ? "☀️" : "🌙";
+    }
+
+    function toggleDark() {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("darkMode2028", String(document.body.classList.contains("dark")));
+      syncThemeText();
+    }
+
+    if (localStorage.getItem("darkMode2028") === "true") {
+      document.body.classList.add("dark");
+    }
+    syncThemeText();
+
+    /* งบประมาณและการออม */
+    function updateBudget() {
+      const goal = Math.max(Number(document.getElementById("goalMoney").value) || 0, 0);
+      const my = Number(document.getElementById("myMoney").value) || 0;
+      const partner = Number(document.getElementById("partnerMoney").value) || 0;
+      const total = my + partner;
+      const remain = Math.max(goal - total, 0);
+      const percent = goal > 0 ? Math.min((total / goal) * 100, 100) : 0;
+
+      document.getElementById("savedMoney").textContent = total.toLocaleString();
+      document.getElementById("totalMoney").textContent = total.toLocaleString();
+      document.getElementById("remainMoney").textContent = remain.toLocaleString();
+      document.getElementById("percentMoney").textContent = percent.toFixed(1) + "%";
+      document.getElementById("progressBar").style.width = percent + "%";
+
+      localStorage.setItem("goalMoney2028", String(goal));
+      localStorage.setItem("mySaving2028", String(my));
+      localStorage.setItem("partnerSaving2028", String(partner));
+    }
+
+    function addSaving() {
+      const input = document.getElementById("addMoney");
+      const val = Number(input.value);
+      if (!val || val <= 0) {
+        showToast("กรุณาใส่จำนวนเงินมากกว่า 0");
+        return;
+      }
+      document.getElementById("myMoney").value = (Number(document.getElementById("myMoney").value) || 0) + val;
+      input.value = "";
+      updateBudget();
+      showToast("เพิ่มเงินออมแล้ว +" + val.toLocaleString() + " THB");
+    }
+
+    /* ตารางแบ่งงบประมาณ เรา / แฟน / รวม */
+    const DEFAULT_SPLIT = [
+      { category: "✈️ ตั๋วเครื่องบิน (Flight)", my: 14000, partner: 14000 },
+      { category: "🏨 ที่พัก / โรงแรม (Hotel)", my: 11000, partner: 11000 },
+      { category: "🚆 การเดินทาง (Transport)", my: 4000, partner: 4000 },
+      { category: "🍜 ค่าอาหาร (Food)", my: 8000, partner: 8000 },
+      { category: "🛍 ช้อปปิ้ง (Shopping)", my: 9000, partner: 9000 },
+      { category: "🎫 ค่าเข้าสถานที่ & กิจกรรม", my: 4000, partner: 4000 }
+    ];
+
+    let splitRows = JSON.parse(localStorage.getItem("splitRows2028") || "null");
+    if (!Array.isArray(splitRows) || splitRows.length === 0) {
+      splitRows = DEFAULT_SPLIT.map((r) => ({ ...r }));
+    }
+
+    function renderBudgetSplit() {
+      let myTotal = 0;
+      let partnerTotal = 0;
+      document.getElementById("budgetSplitBody").innerHTML = splitRows.map((row, idx) => {
+        const my = Number(row.my) || 0;
+        const partner = Number(row.partner) || 0;
+        myTotal += my;
+        partnerTotal += partner;
+        return `
+          <tr>
+            <td style="text-align:left;font-weight:600;">${row.category}</td>
+            <td><input type="number" class="split-input" value="${my}" oninput="updateSplit(${idx},'my',this.value)"></td>
+            <td><input type="number" class="split-input" value="${partner}" oninput="updateSplit(${idx},'partner',this.value)"></td>
+            <td style="font-weight:700;color:#ff4f8a;">${(my + partner).toLocaleString()}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("splitMyTotal").textContent = myTotal.toLocaleString();
+      document.getElementById("splitPartnerTotal").textContent = partnerTotal.toLocaleString();
+      document.getElementById("splitGrandTotal").textContent = (myTotal + partnerTotal).toLocaleString();
+      localStorage.setItem("splitRows2028", JSON.stringify(splitRows));
+    }
+
+    function updateSplit(index, key, val) {
+      if (!splitRows[index]) return;
+      splitRows[index][key] = Number(val) || 0;
+      renderBudgetSplit();
+    }
+
+    function resetBudgetSplit() {
+      splitRows = DEFAULT_SPLIT.map((r) => ({ ...r }));
+      renderBudgetSplit();
+      showToast("รีเซ็ตตารางแบ่งงบแล้ว");
+    }
+
+    /* บันทึกรายจ่ายรายวัน */
+    let expenses = JSON.parse(localStorage.getItem("expenses2028") || "[]");
+
+    function renderExpenses() {
+      let sum = 0;
+      document.getElementById("expenseTable").innerHTML = expenses.map((item, idx) => {
+        const p = Number(item.price) || 0;
+        sum += p;
+        return `
+          <tr>
+            <td>${item.name}</td>
+            <td>${p.toLocaleString()}</td>
+            <td><button type="button" class="btn-sm btn-danger" onclick="deleteExpense(${idx})">ลบ</button></td>
+          </tr>
+        `;
+      }).join("");
+      document.getElementById("expenseTotal").textContent = sum.toLocaleString();
+      localStorage.setItem("expenses2028", JSON.stringify(expenses));
+    }
+
+    function addExpense() {
+      const nameEl = document.getElementById("expenseName");
+      const priceEl = document.getElementById("expensePrice");
+      const name = nameEl.value.trim();
+      const price = Number(priceEl.value);
+      if (!name || price <= 0) {
+        showToast("กรุณากรอกชื่อรายการและจำนวนเงินที่มากกว่า 0");
+        return;
+      }
+      expenses.push({ name, price });
+      nameEl.value = "";
+      priceEl.value = "";
+      renderExpenses();
+      showToast("เพิ่มรายจ่ายแล้ว");
+    }
+
+    function deleteExpense(idx) {
+      expenses.splice(idx, 1);
+      renderExpenses();
+      showToast("ลบรายจ่ายแล้ว");
+    }
+
+    /* เที่ยวบินและโรงแรม */
+    let flights = JSON.parse(localStorage.getItem("flights2028") || "[]");
+    let hotels = JSON.parse(localStorage.getItem("hotels2028") || "[]");
+
+    function renderFlights() {
+      document.getElementById("flightTable").innerHTML = flights.map((f, idx) => `
+        <tr>
+          <td>${f.airline}</td>
+          <td>${f.flight || "-"}</td>
+          <td>${f.date || "-"}</td>
+          <td>${f.time || "-"}</td>
+          <td><button type="button" class="btn-sm btn-danger" onclick="deleteFlight(${idx})">ลบ</button></td>
+        </tr>
+      `).join("");
+      localStorage.setItem("flights2028", JSON.stringify(flights));
+    }
+
+    function saveFlight() {
+      const airlineEl = document.getElementById("flightAirline");
+      const airline = airlineEl.value.trim();
+      if (!airline) {
+        showToast("กรุณากรอกชื่อสายการบิน");
+        return;
+      }
+      flights.push({
+        airline,
+        flight: document.getElementById("flightNumber").value.trim(),
+        date: document.getElementById("flightDate").value,
+        time: document.getElementById("flightTime").value
+      });
+      airlineEl.value = "";
+      document.getElementById("flightNumber").value = "";
+      document.getElementById("flightTime").value = "";
+      renderFlights();
+      showToast("บันทึกเที่ยวบินแล้ว");
+    }
+
+    function deleteFlight(idx) {
+      flights.splice(idx, 1);
+      renderFlights();
+      showToast("ลบเที่ยวบินแล้ว");
+    }
+
+    function renderHotels() {
+      document.getElementById("hotelTable").innerHTML = hotels.map((h, idx) => `
+        <tr>
+          <td>${h.name}</td>
+          <td>${h.area || "-"}</td>
+          <td>${h.price ? Number(h.price).toLocaleString() + " THB" : "-"}</td>
+          <td><button type="button" class="btn-sm btn-danger" onclick="deleteHotel(${idx})">ลบ</button></td>
+        </tr>
+      `).join("");
+      localStorage.setItem("hotels2028", JSON.stringify(hotels));
+    }
+
+    function saveHotel() {
+      const nameEl = document.getElementById("hotelName");
+      const name = nameEl.value.trim();
+      if (!name) {
+        showToast("กรุณากรอกชื่อโรงแรม");
+        return;
+      }
+      hotels.push({
+        name,
+        area: document.getElementById("hotelArea").value.trim(),
+        price: document.getElementById("hotelPrice").value.trim()
+      });
+      nameEl.value = "";
+      document.getElementById("hotelArea").value = "";
+      document.getElementById("hotelPrice").value = "";
+      renderHotels();
+      showToast("บันทึกโรงแรมแล้ว");
+    }
+
+    function deleteHotel(idx) {
+      hotels.splice(idx, 1);
+      renderHotels();
+      showToast("ลบโรงแรมแล้ว");
+    }
+
+    /* แพลนรายวัน 7 วัน (29 มี.ค. - 4 เม.ย. 2028) เพิ่ม/ลบ/แก้ไขได้เต็มรูปแบบ */
+    const DEFAULT_DAYS_2028 = [
+      {
+        dayLabel: "วันที่ 1 (29 มี.ค. 2028)",
+        title: "เดินทางถึงโตเกียว & ย่านอาซากุสะ (Asakusa)",
+        morning: "ออกเดินทางจากไทยสู่สนามบินโตเกียว ผ่านพิธีการตรวจคนเข้าเมืองและรับกระเป๋า",
+        afternoon: "นั่งรถไฟเข้าที่พักย่านอาซากุสะ เช็กอิน เก็บสัมภาระ และเดินเล่นรอบวัดเซ็นโซจิ",
+        evening: "เดินเล่นถนนนากามิเสะ รับประทานมื้อเย็นและพักผ่อนเตรียมเที่ยววันถัดไป",
+        budgetJpy: 8000
+      },
+      {
+        dayLabel: "วันที่ 2 (30 มี.ค. 2028)",
+        title: "ใส่กิโมโน Kimono Rental LYAN & โตเกียวสกายทรี",
+        morning: "ไปร้าน Kimono Rental LYAN ที่อาซากุสะ แต่งชุดกิโมโนและเดินถ่ายรูปย่านวัดเซ็นโซจิ",
+        afternoon: "คืนชุดกิโมโนตามเวลา นั่งรถไฟต่อไปยัง Tokyo Skytree และโซลามาจิ",
+        evening: "ทานมื้อเย็นย่านสกายทรีหรืออุเอโนะ แล้วกลับที่พัก",
+        budgetJpy: 14500
+      },
+      {
+        dayLabel: "วันที่ 3 (31 มี.ค. 2028)",
+        title: "เดินเล่นชิบูย่า (Shibuya) & ชมซากุระ",
+        morning: "แวะคาเฟ่และเดินเล่นจุดชมซากุระหรือสวนใกล้เคียงช่วงเช้า",
+        afternoon: "ไปห้าแยกชิบูย่า อนุสาวรีย์ฮาจิโกะ และเดินช้อปปิ้งตามห้างและร้านต่างๆ",
+        evening: "รับประทานมื้อเย็นในย่านชิบูย่า เดินเล่นก่อนกลับที่พัก",
+        budgetJpy: 12000
+      },
+      {
+        dayLabel: "วันที่ 4 (1 เม.ย. 2028)",
+        title: "เต็มวันกับ Tokyo DisneySea",
+        morning: "เดินทางไป Tokyo DisneySea ตั้งแต่เช้า เก็บเครื่องเล่นและโซนไฮไลต์รอบสวนสนุก",
+        afternoon: "รับประทานอาหารกลางวันในสวนสนุก ถ่ายรูป และดูขบวน/การแสดงช่วงบ่าย",
+        evening: "ชมบรรยากาศไฟยามค่ำคืนและโชว์ปิดท้ายก่อนเดินทางกลับที่พัก",
+        budgetJpy: 18000
+      },
+      {
+        dayLabel: "วันที่ 5 (2 เม.ย. 2028)",
+        title: "ศาลเจ้าเมจิ & ฮาราจูกุ (Harajuku)",
+        morning: "เดินเข้าสู่ศาลเจ้าเมจิ ชมบรรยากาศร่มรื่นและสักการะขอพร",
+        afternoon: "เดินเล่นถนนทาเคชิตะและย่านฮาราจูกุ–โอโมเตะซันโด แวะคาเฟ่และร้านค้า",
+        evening: "ทานมื้อเย็นและเดินย่อยก่อนกลับที่พัก",
+        budgetJpy: 8500
+      },
+      {
+        dayLabel: "วันที่ 6 (3 เม.ย. 2028)",
+        title: "ช้อปปิ้งเก็บตก & ย่านชินจูกุ (Shinjuku)",
+        morning: "เก็บรายละเอียดจุดที่อยากไปเพิ่มเติมและซื้อของฝากชิ้นสำคัญ",
+        afternoon: "เดินช้อปปิ้งย่านชินจูกุ เลือกของฝาก ขนม และเครื่องสำอาง",
+        evening: "ทานมื้อเย็นส่งท้ายทริปในชินจูกุและจัดกระเป๋าเตรียมกลับบ้าน",
+        budgetJpy: 10000
+      },
+      {
+        dayLabel: "วันที่ 7 (4 เม.ย. 2028)",
+        title: "เดินทางกลับประเทศไทย",
+        morning: "เช็กเอาต์ออกจากโรงแรม เดินทางมุ่งหน้าสู่สนามบิน",
+        afternoon: "เช็กอิน โหลดกระเป๋า ผ่านจุดตรวจและขึ้นเครื่องบินกลับประเทศไทย",
+        evening: "เดินทางถึงประเทศไทยโดยสวัสดิภาพ",
+        budgetJpy: 6000
+      }
+    ];
+
+    let itineraryDays = JSON.parse(localStorage.getItem("itineraryDays2028") || "null");
+    if (!Array.isArray(itineraryDays)) {
+      itineraryDays = DEFAULT_DAYS_2028.map((d) => ({ ...d }));
+    }
+    let editingDayIndex = -1;
+
+    function renderItineraryDays() {
+      const container = document.getElementById("itineraryList");
+      let totalJpy = 0;
+
+      container.innerHTML = itineraryDays.map((item, idx) => {
+        const bNum = Number(item.budgetJpy) || 0;
+        totalJpy += bNum;
+
+        if (editingDayIndex === idx) {
+          return `
+            <div class="day-plan-card">
+              <div class="day-plan-header">
+                <span class="day-badge">กำลังแก้ไขลำดับที่ ${idx + 1}</span>
+                <div class="flex-row">
+                  <button type="button" class="btn-sm" onclick="saveEditedDay(${idx})">💾 บันทึก</button>
+                  <button type="button" class="btn-sm btn-secondary" onclick="cancelEditDay()">ยกเลิก</button>
+                </div>
+              </div>
+
+              <div class="grid-auto">
+                <div>
+                  <label>ชื่อวัน / วันที่</label>
+                  <input type="text" id="editDayLabel_${idx}" value="${escapeAttr(item.dayLabel)}">
+                </div>
+                <div>
+                  <label>หัวข้อ / ย่านหลัก</label>
+                  <input type="text" id="editDayTitle_${idx}" value="${escapeAttr(item.title)}">
+                </div>
+                <div>
+                  <label>งบประมาณรายวัน (JPY)</label>
+                  <input type="number" id="editDayBudget_${idx}" value="${bNum}">
+                </div>
+              </div>
+
+              <div class="slot-grid">
+                <div>
+                  <label>☀️ ช่วงเช้า</label>
+                  <textarea id="editDayMorning_${idx}">${escapeHtml(item.morning)}</textarea>
+                </div>
+                <div>
+                  <label>🌤 ช่วงบ่าย</label>
+                  <textarea id="editDayAfternoon_${idx}">${escapeHtml(item.afternoon)}</textarea>
+                </div>
+                <div>
+                  <label>🌙 ช่วงเย็น–ค่ำ</label>
+                  <textarea id="editDayEvening_${idx}">${escapeHtml(item.evening)}</textarea>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="day-plan-card">
+            <div class="day-plan-header">
+              <div class="flex-row">
+                <span class="day-badge">${escapeHtml(item.dayLabel)}</span>
+                <strong style="font-size:17px;">${escapeHtml(item.title)}</strong>
+              </div>
+              <div class="flex-row">
+                <span style="font-weight:700;color:#ff4f8a;font-size:14px;">งบ: ¥${bNum.toLocaleString()}</span>
+                <button type="button" class="btn-sm btn-secondary" onclick="startEditDay(${idx})">✏️ แก้ไข</button>
+                <button type="button" class="btn-sm btn-danger" onclick="deleteItineraryDay(${idx})">ลบวัน</button>
+              </div>
+            </div>
+
+            <div class="slot-grid">
+              <div class="slot-box">
+                <div class="slot-title">☀️ เช้า</div>
+                <p style="font-size:14px;line-height:1.6;">${escapeHtml(item.morning || "-")}</p>
+              </div>
+              <div class="slot-box">
+                <div class="slot-title">🌤 บ่าย</div>
+                <p style="font-size:14px;line-height:1.6;">${escapeHtml(item.afternoon || "-")}</p>
+              </div>
+              <div class="slot-box">
+                <div class="slot-title">🌙 เย็น–ค่ำ</div>
+                <p style="font-size:14px;line-height:1.6;">${escapeHtml(item.evening || "-")}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("itineraryCountLabel").textContent = itineraryDays.length;
+      document.getElementById("totalItineraryDays").textContent = itineraryDays.length;
+      document.getElementById("itineraryTotalJpy").textContent = "¥" + totalJpy.toLocaleString();
+      localStorage.setItem("itineraryDays2028", JSON.stringify(itineraryDays));
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/"/g, "&quot;");
+    }
+
+    function addItineraryDay() {
+      const labelEl = document.getElementById("newDayLabel");
+      const titleEl = document.getElementById("newDayTitle");
+      const budgetEl = document.getElementById("newDayBudget");
+      const morningEl = document.getElementById("newDayMorning");
+      const afternoonEl = document.getElementById("newDayAfternoon");
+      const eveningEl = document.getElementById("newDayEvening");
+
+      const dayLabel = labelEl.value.trim() || ("วันที่ " + (itineraryDays.length + 1));
+      const title = titleEl.value.trim();
+      if (!title) {
+        showToast("กรุณากรอกหัวข้อหรือย่านหลักของวันที่เพิ่ม");
+        return;
+      }
+
+      itineraryDays.push({
+        dayLabel,
+        title,
+        morning: morningEl.value.trim() || "-",
+        afternoon: afternoonEl.value.trim() || "-",
+        evening: eveningEl.value.trim() || "-",
+        budgetJpy: Number(budgetEl.value) || 0
+      });
+
+      labelEl.value = "";
+      titleEl.value = "";
+      morningEl.value = "";
+      afternoonEl.value = "";
+      eveningEl.value = "";
+      budgetEl.value = "10000";
+      editingDayIndex = -1;
+      renderItineraryDays();
+      showToast("เพิ่มวันใหม่ในแพลนแล้ว");
+    }
+
+    function startEditDay(idx) {
+      editingDayIndex = idx;
+      renderItineraryDays();
+    }
+
+    function cancelEditDay() {
+      editingDayIndex = -1;
+      renderItineraryDays();
+    }
+
+    function saveEditedDay(idx) {
+      if (!itineraryDays[idx]) return;
+      itineraryDays[idx] = {
+        dayLabel: document.getElementById("editDayLabel_" + idx).value.trim() || itineraryDays[idx].dayLabel,
+        title: document.getElementById("editDayTitle_" + idx).value.trim() || itineraryDays[idx].title,
+        budgetJpy: Number(document.getElementById("editDayBudget_" + idx).value) || 0,
+        morning: document.getElementById("editDayMorning_" + idx).value.trim(),
+        afternoon: document.getElementById("editDayAfternoon_" + idx).value.trim(),
+        evening: document.getElementById("editDayEvening_" + idx).value.trim()
+      };
+      editingDayIndex = -1;
+      renderItineraryDays();
+      showToast("บันทึกการแก้ไขแพลนรายวันแล้ว");
+    }
+
+    function deleteItineraryDay(idx) {
+      itineraryDays.splice(idx, 1);
+      if (editingDayIndex === idx) editingDayIndex = -1;
+      renderItineraryDays();
+      showToast("ลบวันออกจากแพลนแล้ว");
+    }
+
+    function resetItineraryData() {
+      editingDayIndex = -1;
+      itineraryDays = DEFAULT_DAYS_2028.map((d) => ({ ...d }));
+      renderItineraryDays();
+      showToast("รีเซ็ตแพลน 7 วันเริ่มต้นแล้ว");
+    }
+
+    /* Wishlist และเช็กลิสต์ */
+    const DEFAULT_WISH = [
+      "👘 ใส่ชุดกิโมโนถ่ายรูปที่ Kimono Rental LYAN ย่านอาซากุสะ",
+      "🏮 เดินเล่นวัดเซ็นโซจิ (Senso-ji Temple)",
+      "🎡 เที่ยวโตเกียวดิสนีย์ซี (Tokyo DisneySea)",
+      "🌸 เดินชมซากุระและบรรยากาศฤดูใบไม้ผลิที่โตเกียว"
+    ];
+
+    let wishList = JSON.parse(localStorage.getItem("wishList2028") || "null");
+    if (!Array.isArray(wishList)) {
+      wishList = [...DEFAULT_WISH];
+    }
+
+    function renderWishlist() {
+      document.getElementById("wishlist").innerHTML = wishList.map((text, idx) => `
+        <li>
+          <span class="wish-text">${escapeHtml(text)}</span>
+          <button type="button" class="btn-sm btn-danger" onclick="deleteWish(${idx})">ลบ</button>
+        </li>
+      `).join("");
+      document.getElementById("wishCount").textContent = wishList.length;
+      localStorage.setItem("wishList2028", JSON.stringify(wishList));
+    }
+
+    function addWish() {
+      const input = document.getElementById("wishInput");
+      const val = input.value.trim();
+      if (!val) {
+        showToast("กรุณาพิมพ์รายการที่อยากทำ");
+        return;
+      }
+      wishList.push(val);
+      input.value = "";
+      renderWishlist();
+      showToast("เพิ่มรายการแล้ว");
+    }
+
+    function deleteWish(idx) {
+      wishList.splice(idx, 1);
+      renderWishlist();
+      showToast("ลบรายการแล้ว");
+    }
+
+    const packBoxes = document.querySelectorAll(".checklist input[type='checkbox']");
+    function updatePackedCount() {
+      let n = 0;
+      packBoxes.forEach((b) => {
+        if (b.checked) n++;
+      });
+      document.getElementById("checkedItems").textContent = n;
+    }
+
+    packBoxes.forEach((box, idx) => {
+      box.checked = localStorage.getItem("pack2028_" + idx) === "true";
+      box.addEventListener("change", () => {
+        localStorage.setItem("pack2028_" + idx, String(box.checked));
+        updatePackedCount();
+      });
+    });
+
+    /* แปลงค่าเงิน THB ↔ JPY (เรตตั้งต้น 4.3) */
+    function getRate() {
+      const r = parseFloat(document.getElementById("fxRateInput").value);
+      return r > 0 ? r : 4.3;
+    }
+
+    function convertThbToJpy() {
+      const thb = parseFloat(document.getElementById("thbInput").value) || 0;
+      const rate = getRate();
+      document.getElementById("thbToJpyResult").textContent = "≈ ¥" + Math.round(thb * rate).toLocaleString();
+      localStorage.setItem("fxRate2028", String(rate));
+    }
+
+    function convertJpyToThb() {
+      const jpy = parseFloat(document.getElementById("jpyInput").value) || 0;
+      const rate = getRate();
+      const thb = jpy / rate;
+      document.getElementById("jpyToThbResult").textContent =
+        "≈ " + thb.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " บาท";
+      localStorage.setItem("fxRate2028", String(rate));
+    }
+
+    function recalcAllCurrency() {
+      convertThbToJpy();
+      convertJpyToThb();
+    }
+
+    function resetFxRate() {
+      document.getElementById("fxRateInput").value = "4.3";
+      recalcAllCurrency();
+      showToast("รีเซ็ตเรตค่าเงินเป็น 4.3 แล้ว");
+    }
+
+    /* กลีบซากุระร่วงเบาๆ */
+    setInterval(() => {
+      const petal = document.createElement("div");
+      petal.className = "sakura";
+      petal.textContent = "🌸";
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.animationDuration = (Math.random() * 5 + 6) + "s";
+      petal.style.fontSize = (Math.random() * 10 + 15) + "px";
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 11000);
+    }, 500);
+
+    /* โหลดข้อมูลทั้งหมดเมื่อเปิดหน้า */
+    window.addEventListener("DOMContentLoaded", () => {
+      const tab = localStorage.getItem("activeTripTab2028");
+      if (tab && document.getElementById("tab-" + tab)) {
+        switchTab(tab);
+      }
+
+      const savedGoal = localStorage.getItem("goalMoney2028");
+      if (savedGoal !== null) document.getElementById("goalMoney").value = savedGoal;
+      document.getElementById("myMoney").value = Number(localStorage.getItem("mySaving2028")) || 0;
+      document.getElementById("partnerMoney").value = Number(localStorage.getItem("partnerSaving2028")) || 0;
+
+      const savedRate = localStorage.getItem("fxRate2028");
+      if (savedRate && parseFloat(savedRate) > 0) {
+        document.getElementById("fxRateInput").value = savedRate;
+      }
+
+      updateBudget();
+      renderBudgetSplit();
+      renderExpenses();
+      renderFlights();
+      renderHotels();
+      renderItineraryDays();
+      renderWishlist();
+      updatePackedCount();
+      recalcAllCurrency();
+    });
+  </script>
+</body>
+</html>
